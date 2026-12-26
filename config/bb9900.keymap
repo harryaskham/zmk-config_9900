@@ -138,6 +138,15 @@
         };
     };
     behaviors {
+        hold_0: hold_0 {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&kp>, <&td_0_alt_ctrl>;  // hold for 0, taps go to the tap dance
+        };
+    };
+    behaviors {
         gresc_inner: grave_escape_inner {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
@@ -174,7 +183,7 @@
     &mtt TAB Q       &mtt N1 W     &mtt N2 E   &mtt N3 R   &mtt LPAR T      &mtt RPAR Y     &mtt UNDER U     &mtt MINUS I     &mtt PLUS O        &mtt AT P
     &bhm LCTRL A     &mtt N4 S     &mtt N5 D   &mtt N6 F   &mtt SLASH G     &mtt COLON H    &mtt SEMI J      &mtt APOS K      &mtt DQT L         &kp BSPC
     &sk LSHIFT       &mtt N7 Z     &mtt N8 X   &mtt N9 C   &mtt QMARK V     &mtt EXCL B     &mtt COMMA N     &mtt DOT M       &mtt PIPE DOLLAR   &kp ENTER
-    &tog LOWER                     &td_0_alt_ctrl                           &kp SPACE                        &tog SYM                            &tog UPPER
+    &tog LOWER                     &hold_0 N0 0                             &kp SPACE                        &tog SYM                            &tog UPPER
             >;
         };
 
@@ -208,8 +217,8 @@
             bindings = <
                  &trans                                                                                          &trans
     &trans                       &trans                              &mkp LCLK                   &trans                            &trans
-    &kp TAB         &kp F1       &kp F2     &kp F3     &trans        &kp PAGE_UP   &msc SCRL_UP  &kp UP          &msc SCRL_DOWN    &trans
-    &sk LCTRL       &kp F4       &kp F5     &kp F6     &trans        &kp PAGE_DOWN &kp LEFT      &kp DOWN        &kp RIGHT         &trans
+    &kp TAB         &kp F1       &kp F2     &kp F3     &trans        &kp PAGE_UP   &msc SCRL_UP  &kp PAGE_DOWN   &msc SCRL_DOWN    &trans
+    &sk LCTRL       &kp F4       &kp F5     &kp F6     &trans        &kp LEFT      &kp DOWN      &kp UP          &kp RIGHT         &trans
     &sk LSHIFT      &kp F7       &kp F8     &kp F9     &trans        &trans        &trans        &trans          &trans            &trans
     &trans                       &sk LALT                            &trans                      &trans                            &trans
             >;
